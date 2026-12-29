@@ -3,6 +3,8 @@ const assert=require("node:assert/strict"), fs=require("node:fs");
 const D=require("./engine.js");
 const file=name=>fs.readFileSync(__dirname+"/"+name,"utf-8");
 const html=file("Duniya.html");
+assert.equal(file("../docs/index.html"), html, "Pages and standalone HTML must match");
+assert.equal(file("../docs/.nojekyll"), "");
 const data=JSON.parse(html.match(/const DATA=(.+);\n/)[1]);
 const pred=D.parse(file("predictions.csv"),"prediction");
 const measured=D.parse(file("outcomes.csv"),"hardware");

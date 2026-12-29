@@ -29,6 +29,13 @@ code=r"""
   check($('result').textContent.includes('8 / 9'),'score');
   $('reset').click();
   check($('past').textContent.includes('Release 1'),'history');
+  $('demo').click();
+  await $('lock').onclick();
+  check($('demo').disabled && !$('reveal').disabled,'sample lock');
+  await $('reveal').onclick();
+  check($('result').textContent.includes('8 / 9') && $('past').textContent.includes('Release 2'),'sample run');
+  $('reset').click();
+  check(!$('demo').checked && !$('predlabel').hidden,'sample reset');
   go('battery');
   $('cut').value='240';$('cut').onchange();
   check($('btable').textContent.includes('22 / 30'),'battery');

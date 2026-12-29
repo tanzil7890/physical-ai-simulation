@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Duniya · Physical AI field notes</title>
+<title>Duniya · Physical AI research</title>
+<meta name="description" content="Compare robot policy shortlists, battery forecasts and lab economics. Explore 40 companies or score two CSVs entirely in your browser.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#112e38;font:16px/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#112e38;font:16px/1.5 system-ui,sans-serif}
 main{max-width:1080px;margin:auto;padding:26px 5%}header,nav,.row,.fold{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 header{border-bottom:1px solid;padding-bottom:14px}header b{font:29px Georgia,serif;letter-spacing:-1px}
 header span,.kicker,th,.legend{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}
@@ -28,6 +29,8 @@ th{color:#50676b}th:first-child,td:first-child,.left td,.left th{text-align:left
 .bar i{display:block;background:#027861;height:100%}.bar.old i{background:#84683d}.miss{color:#a43e1b;font-weight:650}
 .aside{padding:14px 18px;border-left:3px solid #07795f;background:#e2efe6;margin:18px 0}
 details summary {font-weight:600}section{margin-bottom:32px}.legend{color:#006854}
+label.sample-mode{font-size:15px;background:#e2efe6;display:flex;align-items:center;gap:10px;padding:12px 15px;margin-bottom:15px;border-radius:6px;cursor:pointer}
+label.sample-mode input{width:18px;height:18px;margin:0;accent-color:#00715d}
 #msg{color:#963e17}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px}.left{min-width:710px}
 footer{margin-top:34px;border-top:1px solid #bacac5;padding:15px 0;font-size:13px}
 @media(max-width:620px){main{padding:15px 4%}h1{font-size:35px}nav button{padding:7px}nav{margin-bottom:22px}.stats b{font-size:26px}.stats span{font-size:11px}.stats>div{padding:0 8px}.card,details{padding:12px}td,th{padding:7px 4px;font-size:12px}th{font-size:10px}.row{gap:9px}.row label{flex-basis:125px}}
@@ -35,7 +38,7 @@ footer{margin-top:34px;border-top:1px solid #bacac5;padding:15px 0;font-size:13p
 <main>
 <header><b>Duniya</b><span>Physical AI research &nbsp; / &nbsp; Dec 2026</span></header>
 <nav aria-label="Studies"><button aria-pressed="true" data-panel="robot">Policy selection</button><button data-panel="own">Your data</button><button data-panel="battery">Battery forecasts</button><button data-panel="money">Lab economics</button><button data-panel="map">Market map</button></nav>
-<noscript>Open this downloaded file in a browser with JavaScript enabled to explore the studies. Static tables are also available in the repository.</noscript>
+<noscript>Enable JavaScript to explore these studies. Static tables are also available in the repository.</noscript>
 <section id="robot"><div class="kicker">01 &nbsp; / &nbsp; Retrospective study</div>
 <h1>Which policies deserve a hardware test?</h1>
 <p>Pick a test budget. Compare a simulator’s shortlist with one based on how the same policy families did on other tasks. The bars show the best measured hardware success rate remaining in each shortlist.</p>
@@ -48,17 +51,19 @@ footer{margin-top:34px;border-top:1px solid #bacac5;padding:15px 0;font-size:13p
 <section id="own" hidden><div class="kicker">02 &nbsp; / &nbsp; Local comparison</div>
 <h1>Would you make the same choice?</h1>
 <p>Set your budget before opening the real results. Import two plain CSVs. Your data stays in this tab. Resetting a run keeps its summary until you reload.</p>
+<label class="sample-mode"><input id="demo" type="checkbox"> Use sample data without downloading files</label>
+<p class="note" id="demohint" hidden>SIMPLER example loaded. Choose 1–3 policies per task, lock your picks, then score the run. No files needed.</p>
 <div class="fold"><button id="sample">Download sample predictions</button><button id="truth">Download sample outcomes</button></div>
 <div class="card"><h3>1. Choose the candidates</h3>
 <p class="note">Use simple IDs with letters, numbers, dots, hyphens or underscores. Scores are fractions from 0 to 1. Baseline is your current selection rule’s score. Use identical IDs in each file. Maximum 5,000 rows per file.</p>
 <code>group,task,policy,sim,baseline</code>
-<div class="row"><label class="wide">Prediction CSV<input type="file" accept=".csv,text/csv" id="pred"></label>
+<div class="row"><label class="wide" id="predlabel">Prediction CSV<input type="file" accept=".csv,text/csv" id="pred"></label>
 <label>Run label<input id="runlabel" maxlength="50" value="Release 1"></label><label>Per task<input id="k" type="number" min="1" max="5000" value="2"></label>
 <button class="primary" id="lock">Lock picks</button></div><div id="picks"></div></div>
 <div class="card"><h3>2. Reveal the hardware results</h3>
 <code>group,task,policy,real</code>
 <p class="note">Include every candidate, even the ones neither method chose. Only a complete outcome table can show what was missed.</p>
-<div class="row"><label class="wide">Outcome CSV<input disabled id="outcomes" type="file" accept=".csv,text/csv"></label><button id="reveal" disabled class="primary">Score run</button><button id="reset">New run</button></div></div>
+<div class="row"><label class="wide" id="outlabel">Outcome CSV<input disabled id="outcomes" type="file" accept=".csv,text/csv"></label><button id="reveal" disabled class="primary">Score run</button><button id="reset">New run</button></div></div>
 <p id="msg" role="alert"></p><div id="result"></div>
 <label>Estimated cost per candidate test in USD<input id="cost" type="number" value="100" min="0" step="1"></label><p class="note" id="delta"></p>
 <div id="past"></div><button id="export" disabled>Export decisions and run history · JSON</button>
@@ -82,7 +87,7 @@ footer{margin-top:34px;border-top:1px solid #bacac5;padding:15px 0;font-size:13p
 <div class="row"><label>Market<select id="sector"></select></label><label class="wide">Search companies or workflows<input type="search" id="search" placeholder="Try battery or simulation"></label></div>
 <p class="note">Company links document a product or example. The suggested buyers, risks and questions are research hypotheses.</p>
 <div id="market"></div></section>
-<footer>Mohammad Tanzil Idrisi &nbsp; · &nbsp; <a href="https://github.com/tanzil7890/physical-ai-simulation">Research, sources and code</a> &nbsp; · &nbsp; Runs offline</footer>
+<footer>Mohammad Tanzil Idrisi &nbsp; · &nbsp; <a href="https://github.com/tanzil7890/physical-ai-simulation">Research, sources and code</a> &nbsp; · &nbsp; Data processed in your browser</footer>
 <details><summary>Sources and data rights</summary><p>Li et al., <a href="https://arxiv.org/abs/2405.05941">SIMPLER</a>. <a href="https://arxiv.org/html/2606.28276v3">SimFoundry v3, Tables G.1 and G.2</a>. Additional analysis by this project.</p><pre>@@LICENSE@@</pre></details>
 </main><script>
 @@ENGINE@@

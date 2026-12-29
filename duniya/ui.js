@@ -53,13 +53,24 @@ for(const id of ["sample","truth"]){
   };
 }
 let run=null,runHistory=[],epoch=0;
+function sampleMode(){
+  const active=$("demo").checked;
+  for (const id of ["predlabel","outlabel","demohint"]) $(id).hidden = id==="demohint" ? !active : active;
+  $("k").max=active ? "3" : "5000";
+  $("msg").textContent="";
+}
+$("demo").onchange=sampleMode;
 async function uploaded(id,type){
+  if ($("demo").checked) {
+    return DATA.robots.simpler.map(({group,task,policy,sim,baseline,real})=>
+      type==="prediction" ? {group,task,policy,sim,baseline} : {group,task,policy,real});
+  }
   const file=$(id).files[0];
   if (!file || file.size>2000000) throw Error("Choose a CSV file smaller than 2 MB.");
   return Duniya.parse(await file.text(),type);
 }
 function lockInput(state){
-  for (const id of ["pred","k","lock","runlabel"]) $(id).disabled=state;
+  for (const id of ["pred","k","lock","runlabel","demo"]) $(id).disabled=state;
   for (const id of ["reveal","outcomes"]) $(id).disabled=!state;
 }
 function past(){
@@ -72,7 +83,7 @@ $("lock").onclick=async()=>{
     const pred=await uploaded("pred","prediction");
     if(stamp!==epoch)return;
     const k=+val("k"),plan=Duniya.freeze(pred,k);
-    run={label:val("runlabel"),locked:new Date().toISOString(),k,plan};
+    run={label:val("runlabel"),source:$("demo").checked?"SIMPLER":"CSV",locked:new Date().toISOString(),k,plan};
     lockInput(true);$("export").disabled=false;
     $("picks").innerHTML='<p class="note">Picks fixed at '+run.locked+'</p>'+table(["Task","Simulation","Baseline"],plan.map(t=>[esc(t.task),esc(t.sim.join(", ")),esc(t.baseline.join(", "))]));
   }catch(e){$("msg").textContent=e.message}
@@ -97,7 +108,7 @@ $("reveal").onclick=async()=>{
   }catch(e){$("msg").textContent=e.message}
 };
 $("reset").onclick=()=>{
-  epoch++;run=null;lockInput(false);
+  epoch++;run=null;lockInput(false);$("demo").checked=false;sampleMode();
   for(const id of ["msg","picks","result","delta"]) $(id).textContent="";
   $("pred").value=$("outcomes").value="";
   $("runlabel").value="Release "+(runHistory.length+1);

@@ -41,6 +41,11 @@ def build():
     html=html.replace('@@DATA@@',encoded)
     html=html.replace('@@LICENSE@@',escape((ROBOTS/'SIMPLER-LICENSE.txt').read_text()))
     (HERE/'Duniya.html').write_text(html,encoding='utf-8')
+    # GitHub Pages publishes only this directory from main.
+    pages = ROOT / 'docs'
+    pages.mkdir(exist_ok=True)
+    (pages / 'index.html').write_bytes((HERE / 'Duniya.html').read_bytes())
+    (pages / '.nojekyll').touch()
     for name, fields in [('predictions','group task policy sim baseline'),('outcomes','group task policy real')]:
         with (HERE/(name+'.csv')).open('w',newline='') as f:
             writer=csv.DictWriter(f,fields.split(),extrasaction='ignore',lineterminator='\n')
