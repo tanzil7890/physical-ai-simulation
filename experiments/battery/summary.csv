@@ -1,0 +1,10 @@
+minutes,method,n,mae_mv,equal_cell_mae_mv,within_10mv,worst_mv,worst_trace
+60,hold,30,49.123,71.565,16,238.127,lg_discharge_0
+60,two_exp,30,44.599,52.04,9,282.344,lg_discharge_0
+60,log,30,45.603,35.922,7,435.481,apr_discharge_0
+120,hold,30,33.678,49.12,18,153.0,oem_discharge_0
+120,two_exp,30,17.885,25.923,19,152.96,lg_discharge_0
+120,log,30,36.485,35.594,13,269.407,apr_discharge_0
+240,hold,30,21.239,30.865,18,93.638,lg_discharge_0
+240,two_exp,30,7.269,9.743,22,36.56,apr_discharge_0
+240,log,30,27.308,31.274,18,139.872,apr_discharge_0
