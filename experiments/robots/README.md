@@ -40,3 +40,7 @@ python3 study.py --export results
 python3 replicate.py
 python3 -m unittest -v
 ```
+
+## Follow-up after the planned analysis
+
+What if we test both lists wherever they disagree? This uses **more** hardware slots. On SIMPLER the two methods disagree on four tasks. The [combined lists](results/union.csv) retain all nine observed winners with 22 slots, compared with 18 for either method alone or 42 for full enumeration. On the second dataset, history already captures every winner with 14 slots. Adding the SimFoundry selections takes 18 and adding the PolaRiS selections takes 23, with no improvement in retained winners. This is an exploratory comparison motivated by the observed misses. The extra cost must be weighed against a missed candidate in a new trial. Run `python3 union.py` after the other analysis scripts.

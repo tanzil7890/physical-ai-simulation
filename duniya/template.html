@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Duniya · Physical AI field notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#112e38;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:26px 5%}header,nav,.row,.fold{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid;padding-bottom:14px}header b{font:29px Georgia,serif;letter-spacing:-1px}
+header span,.kicker,th,.legend{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:"◉";font:21px system-ui;color:#027a64;margin-right:9px}
+h1,h2,h3{font:normal 44px/1.12 Georgia,serif;letter-spacing:-.034em;margin:14px 0}h2{font-size:30px}h3{font-size:23px}
+p{color:#435860;max-width:80ch;margin:10px 0 19px}small,.note{font-size:13px;color:#4b5e67}a,.kicker,summary{color:#006951}
+nav{margin:13px 0 36px;justify-content:flex-start;gap:6px}button,select,input{font:inherit;color:inherit;border:1px solid #bccbc8;padding:9px 12px;background:white;border-radius:5px;max-width:100%}
+button,select,summary{cursor:pointer}button,.btn{font-size:14px;font-weight:600}button:disabled{opacity:.5;cursor:default}
+nav button{background:transparent;border-color:transparent}button:hover{background:#d8eae1}
+nav button[aria-pressed=true],button.primary{background:#113e42;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #de8125}
+.card,details{padding:19px;border:1px solid #ccd7d3;border-radius:8px;margin:20px 0;background:white}
+.card p:last-child{margin-bottom:0}label{display:block;min-width:0;font-size:13px;font-weight:600}
+label select,label input{display:block;margin-top:6px;width:100%;font-weight:450;font-size:15px}input[type=range]{accent-color:#00715d;padding:0}
+.row{align-items:end;justify-content:flex-start}.row label{flex:1 1 140px}.row label.wide{flex:2 1 240px}
+.stats{margin-top:19px;display:grid;grid-template-columns:repeat(3,1fr);color:#eaf4ee;background:#102f36;padding:22px 0;border-radius:7px}
+.stats>div{padding:0 21px}.stats>div+div{border-left:1px solid #456064}.stats b{display:block;font:38px/1.1 Georgia,serif;letter-spacing:-.04em}
+.stats span{display:block;font-size:13px;color:#c8e3dc;margin-top:6px}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:11px 9px;border-bottom:1px solid #cfdbd5;text-align:right;vertical-align:middle}
+th{color:#50676b}th:first-child,td:first-child,.left td,.left th{text-align:left}td:first-child{overflow-wrap:anywhere}
+.bar{height:6px;margin-top:6px;background:#e1e7e4;border-radius:2px;overflow:hidden}
+.bar i{display:block;background:#027861;height:100%}.bar.old i{background:#84683d}.miss{color:#a43e1b;font-weight:650}
+.aside{padding:14px 18px;border-left:3px solid #07795f;background:#e2efe6;margin:18px 0}
+details summary {font-weight:600}section{margin-bottom:32px}.legend{color:#006854}
+#msg{color:#963e17}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px}.left{min-width:710px}
+footer{margin-top:34px;border-top:1px solid #bacac5;padding:15px 0;font-size:13px}
+@media(max-width:620px){main{padding:15px 4%}h1{font-size:35px}nav button{padding:7px}nav{margin-bottom:22px}.stats b{font-size:26px}.stats span{font-size:11px}.stats>div{padding:0 8px}.card,details{padding:12px}td,th{padding:7px 4px;font-size:12px}th{font-size:10px}.row{gap:9px}.row label{flex-basis:125px}}
+</style>
+<main>
+<header><b>Duniya</b><span>Physical AI research &nbsp; / &nbsp; Dec 2026</span></header>
+<nav aria-label="Studies"><button aria-pressed="true" data-panel="robot">Policy selection</button><button data-panel="own">Your data</button><button data-panel="battery">Battery forecasts</button><button data-panel="money">Lab economics</button><button data-panel="map">Market map</button></nav>
+<noscript>Open this downloaded file in a browser with JavaScript enabled to explore the studies. Static tables are also available in the repository.</noscript>
+<section id="robot"><div class="kicker">01 &nbsp; / &nbsp; Retrospective study</div>
+<h1>Which policies deserve a hardware test?</h1>
+<p>Pick a test budget. Compare a simulator’s shortlist with one based on how the same policy families did on other tasks. The bars show the best measured hardware success rate remaining in each shortlist.</p>
+<div class="row"><label class="wide">Source<select id="dataset"><option value="simpler">SIMPLER · nine tasks</option><option value="simfoundry">SimFoundry · Table G.1</option><option value="polaris">PolaRiS · Table G.2 in SimFoundry</option></select></label>
+<label>Group<select id="subset"></select></label><label>Policies per task<select id="budget"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+<div id="report"></div>
+<details><summary>Inspect individual policies</summary><label>Task<select id="task"></select></label><div id="individual"></div></details>
+<p class="note">Loss is the gap from the best observed hardware policy. Exact ties in selection use policy ID order. Each task has equal weight. G.1 and G.2 share the same physical results. The history baseline assumes access to all other tasks in each comparable group. These counts cannot establish dollar savings.</p>
+</section>
+<section id="own" hidden><div class="kicker">02 &nbsp; / &nbsp; Local comparison</div>
+<h1>Would you make the same choice?</h1>
+<p>Set your budget before opening the real results. Import two plain CSVs. Your data stays in this tab. Resetting a run keeps its summary until you reload.</p>
+<div class="fold"><button id="sample">Download sample predictions</button><button id="truth">Download sample outcomes</button></div>
+<div class="card"><h3>1. Choose the candidates</h3>
+<p class="note">Use simple IDs with letters, numbers, dots, hyphens or underscores. Scores are fractions from 0 to 1. Baseline is your current selection rule’s score. Use identical IDs in each file. Maximum 5,000 rows per file.</p>
+<code>group,task,policy,sim,baseline</code>
+<div class="row"><label class="wide">Prediction CSV<input type="file" accept=".csv,text/csv" id="pred"></label>
+<label>Run label<input id="runlabel" maxlength="50" value="Release 1"></label><label>Per task<input id="k" type="number" min="1" max="5000" value="2"></label>
+<button class="primary" id="lock">Lock picks</button></div><div id="picks"></div></div>
+<div class="card"><h3>2. Reveal the hardware results</h3>
+<code>group,task,policy,real</code>
+<p class="note">Include every candidate, even the ones neither method chose. Only a complete outcome table can show what was missed.</p>
+<div class="row"><label class="wide">Outcome CSV<input disabled id="outcomes" type="file" accept=".csv,text/csv"></label><button id="reveal" disabled class="primary">Score run</button><button id="reset">New run</button></div></div>
+<p id="msg" role="alert"></p><div id="result"></div>
+<label>Estimated cost per candidate test in USD<input id="cost" type="number" value="100" min="0" step="1"></label><p class="note" id="delta"></p>
+<div id="past"></div><button id="export" disabled>Export decisions and run history · JSON</button>
+<p class="note">This is a local record. For an independently timed decision, export a copy before revealing outcomes and store it with a timestamp you can verify.</p>
+</section>
+<section id="battery" hidden><div class="kicker">03 &nbsp; / &nbsp; 30 traces from eight cells</div>
+<h1>Can an early reading stand in for a day?</h1>
+<p>Forecast the voltage after 24 hours at rest. Lower error is better. Vary the waiting time or choose the tolerance that matters to your decision.</p>
+<div class="row"><label>Elapsed time<select id="cut"><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select></label><label>Tolerance in millivolts <output id="tolval"></output><input id="tol" type="range" min="1" max="100" value="10"></label></div>
+<div id="btable"></div><p class="aside">At one hour, fitting two exponentials reduces mean error but leaves fewer predictions inside 10 mV. At four hours it improves both measures. A lab needs a way to spot the remaining misses before stopping a test.</p><details><summary>Compare individual errors in mV</summary><div id="traces"></div></details><p class="note">Voicila et al., <a href="https://doi.org/10.21227/651q-8v82">IEEE DataPort</a>, 2026. Calculated from adapted <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> readings. Resting voltage does not validate a pack under load.</p>
+</section>
+<section id="money" hidden><div class="kicker">04 &nbsp; / &nbsp; Hypothetical supplier</div>
+<h1>Can a lab sell the same test twice?</h1>
+<p>A supplier funds 12 planned models annually at $25,000 each. Every account costs $4,000 to serve. How many accounts cover that work while keeping a 60% contribution margin?</p>
+<div class="card"><label>Annual fee per account · <output id="pricev"></output><input type="range" min="10000" max="40000" step="1000" value="20000" id="price"></label>
+<label>Additional models per 100 accounts per year · <output id="extrav"></output><input type="range" min="0" max="35" value="8" id="extra"></label>
+<label>Customer share of additional costs · <output id="paidv"></output><input type="range" min="0" max="100" step="5" value="0" id="paid"></label></div>
+<div id="moneyresult"></div><button id="restore">Restore example</button><p class="note">Hypothetical USD inputs. Reimbursement offsets incremental testing cost. Sales, overhead, historical research and taxes are excluded. A paid exclusive study may protect current margins while limiting future reuse.</p>
+</section>
+<section id="map" hidden><div class="kicker">05 &nbsp; / &nbsp; 40 companies</div><h1>Who gets paid?</h1>
+<div class="row"><label>Market<select id="sector"></select></label><label class="wide">Search companies or workflows<input type="search" id="search" placeholder="Try battery or simulation"></label></div>
+<p class="note">Company links document a product or example. The suggested buyers, risks and questions are research hypotheses.</p>
+<div id="market"></div></section>
+<footer>Mohammad Tanzil Idrisi &nbsp; · &nbsp; <a href="https://github.com/tanzil7890/physical-ai-simulation">Research, sources and code</a> &nbsp; · &nbsp; Runs offline</footer>
+<details><summary>Sources and data rights</summary><p>Li et al., <a href="https://arxiv.org/abs/2405.05941">SIMPLER</a>. <a href="https://arxiv.org/html/2606.28276v3">SimFoundry v3, Tables G.1 and G.2</a>. Additional analysis by this project.</p><pre>@@LICENSE@@</pre></details>
+</main><script>
+@@ENGINE@@
+const DATA=@@DATA@@;
+@@UI@@
+</script></html>
