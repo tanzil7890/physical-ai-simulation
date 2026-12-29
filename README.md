@@ -4,7 +4,7 @@
 
 Mohammad Tanzil Idrisi · Independent investment research · December 2026
 
-[**Two-page investment memo**](Physical_AI_Simulation_Memo.pdf) · [Five company notes](companies/README.md) · [Market map](market/README.md) · [Download Duniya](https://github.com/tanzil7890/physical-ai-simulation/raw/refs/heads/main/duniya/Duniya.html) · [Original sources](ORIGINAL.md#sources)
+[**Open the live Duniya demo ↗**](https://tanzil7890.github.io/physical-ai-simulation/) · [Two-page investment memo](Physical_AI_Simulation_Memo.pdf) · [Five company notes](companies/README.md) · [Market map](market/README.md) · [Original sources](ORIGINAL.md#sources)
 
 I would start with **[About:Energy](companies/about-energy.md)**. A robotics team used the company’s battery models to choose a cell and took the winning model into detailed design. That second use is the interesting part. If the engineer comes back after the first physical test and pays again, a one-time cell search could become a recurring software purchase. I would ask for the original prediction, the measured result and the renewal decision for the same project.
 
@@ -17,7 +17,7 @@ I tested two assumptions behind the broader thesis. In one comparison a simulato
 | Time | Read or run | Question |
 | --- | --- | --- |
 | 5 min | [Memo](Physical_AI_Simulation_Memo.pdf) and [investment calls](companies/README.md) | Which company merits the first meeting? |
-| 10 min | [Duniya](duniya/README.md) with the two included CSV files | Which real candidate would your shortlist miss? |
+| 10 min | [Duniya](https://tanzil7890.github.io/physical-ai-simulation/) with the built-in sample | Which real candidate would your shortlist miss? |
 | 15 min | [Robot results](experiments/robots/README.md) and [battery study](experiments/battery/README.md) | Does the new method beat what the buyer already knows? |
 | 10 min | [Lab economics](experiments/finance/README.md) | Who funds the measurement required by the next customer? |
 | 20 min | [Market map](market/README.md) and [field study](diligence/FIELD_STUDY.md) | Which buyer could disprove the case? |
@@ -52,7 +52,9 @@ Under [illustrative assumptions](experiments/finance/README.md), a $20,000 annua
 
 ## Run the research
 
-Download [Duniya.html](https://github.com/tanzil7890/physical-ai-simulation/raw/refs/heads/main/duniya/Duniya.html) and open it locally. You can import predictions, lock two picks, reveal outcomes from a separate file and export a decision record. The app includes market search, battery tolerances and a supplier cost calculator. All calculations and uploads stay inside the browser. External source links open only when selected.
+[Launch Duniya in your browser](https://tanzil7890.github.io/physical-ai-simulation/) and open **Your data**. Select **Use sample data without downloading files**, then **Lock picks** and **Score run**. With two picks per task, simulation keeps the best observed hardware policy on eight of nine tasks. The baseline keeps it on seven.
+
+You can also [compare your own CSVs](duniya/README.md), export the results, or [download the offline app](https://github.com/tanzil7890/physical-ai-simulation/raw/refs/heads/main/duniya/Duniya.html). Duniya processes files in your browser. The app sends no uploaded data to a server.
 
 Use Python 3.10+ and Node.js 18+ to reproduce the repository offline. No package installation is required.
 

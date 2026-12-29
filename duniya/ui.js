@@ -143,6 +143,6 @@ $("restore").onclick=()=>{$("price").value=20000;$("extra").value=8;$("paid").va
 opts("sector",["All",...new Set(DATA.market.map(r=>r.sector))]);
 function market(){
   const items=DATA.market.filter(r=>(val("sector")==="All"||r.sector===val("sector"))&&Object.values(r).join(" ").toLowerCase().includes(val("search").toLowerCase()));
-  $("market").innerHTML='<p class="legend">'+items.length+' companies</p>'+table(["Company","Product","Likely buyer","Risk","Next question"],items.map(r=>['<a href="'+esc(r.source)+'">'+esc(r.company)+'</a>',...["product","likely_buyer","risk","next_question"].map(k=>esc(r[k]))]),"left");
+  $("market").innerHTML='<p class="legend">'+items.length+(items.length===1?' company':' companies')+'</p>'+table(["Company","Product","Likely buyer","Risk","Next question"],items.map(r=>['<a href="'+esc(r.source)+'">'+esc(r.company)+'</a>',...["product","likely_buyer","risk","next_question"].map(k=>esc(r[k]))]),"left");
 }
 $("sector").onchange=$("search").oninput=market;market();
