@@ -6,6 +6,7 @@ import json
 import shutil
 import subprocess
 import os
+import time
 
 HERE=Path(__file__).resolve().parent
 code=r"""
@@ -86,8 +87,8 @@ code=r"""
   $('search').value='PULSAR';$('search').oninput();
   check($('market').textContent.includes('About:Energy'),'map');
   check($('market').textContent.includes('1 company'),'search count');
-  parent.document.body.setAttribute('data-tested','pass');
-})().catch(e=>parent.document.body.setAttribute('data-tested','fail-'+e.message));
+  console.log('DUNIYA_CHECK PASS');
+})().catch(e=>console.error('DUNIYA_CHECK FAIL '+e.message));
 """
 binary=os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
 if not binary:
@@ -100,11 +101,31 @@ for width in (390,1200):
         source=(HERE.parent/'docs/index.html').read_text()
         app=source.replace('</script>',f'const WIDTH={width};'+injected+code+'</script>')
         path.write_text(f'<!doctype html><body><iframe width="{width}" height="900" srcdoc="{escape(app)}"></iframe></body>')
-        r=subprocess.run([binary,'--headless','--disable-gpu','--no-first-run',
-                          '--user-data-dir='+t+'/profile','--window-size='+str(width)+',950',
-                          '--virtual-time-budget=8000','--dump-dom',path.as_uri()],
-                         capture_output=True,text=True,timeout=55)
-        if '<body data-tested="pass">' not in r.stdout:
-            print(r.stderr[-800:],r.stdout[r.stdout.find('<body'):r.stdout.find('<body')+100])
-            raise SystemExit('UI check failed')
+        # --dump-dom can finish while asynchronous File.text() reads are still pending.
+        # Wait for the final assertion in real time, even on a busy runner.
+        log=Path(t)/'chrome.log'
+        with log.open('w') as output:
+            proc=subprocess.Popen([binary,'--headless','--disable-gpu','--no-first-run',
+                                   '--user-data-dir='+t+'/profile','--window-size='+str(width)+',950',
+                                   '--enable-logging=stderr',path.as_uri()],
+                                  stdout=output,stderr=subprocess.STDOUT)
+            try:
+                deadline=time.monotonic()+35
+                while True:
+                    messages=log.read_text(errors='replace')
+                    if 'DUNIYA_CHECK FAIL' in messages:
+                        raise SystemExit(messages.split('DUNIYA_CHECK FAIL',1)[1][:300])
+                    if 'DUNIYA_CHECK PASS' in messages:
+                        break
+                    if proc.poll() is not None or time.monotonic()>=deadline:
+                        raise SystemExit('No browser result at width '+str(width)+'\n'+messages[-1200:])
+                    time.sleep(.1)
+            finally:
+                if proc.poll() is None:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.wait()
         print('Browser check passed',width)
