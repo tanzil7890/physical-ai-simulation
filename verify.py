@@ -20,6 +20,7 @@ def check(root):
     run('experiments/battery','forecast.py')
     run('experiments/finance','scenarios.py')
     run('market','render.py')
+    run('figures','render.py')
     run('duniya','build.py')
     subprocess.run(['node','duniya/test.js'],cwd=root,check=True)
     for md in root.rglob('*.md'):

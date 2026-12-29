@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="366" viewBox="0 0 980 366">
+<title>When does a better prediction change a decision?</title>
+<rect width="980" height="366" rx="12" fill="#f8f8f2"/>
+<path d="M486 28V334" stroke="#c8d3cf"/>
+<text x="28" y="38" font-family="Arial, sans-serif" font-size="13" fill="#087766" font-weight="700" text-anchor="start">01   /   ROBOTICS</text>
+<text x="514" y="38" font-family="Arial, sans-serif" font-size="13" fill="#087766" font-weight="700" text-anchor="start">02   /   BATTERY FORECASTS</text>
+<text x="28" y="75" font-family="Arial, sans-serif" font-size="24" fill="#123338" font-weight="700" text-anchor="start">Best policy kept with two picks</text>
+<text x="514" y="75" font-family="Arial, sans-serif" font-size="24" fill="#123338" font-weight="700" text-anchor="start">Within 10 mV after one hour</text>
+<text x="28" y="101" font-family="Arial, sans-serif" font-size="16" fill="#466163" font-weight="400" text-anchor="start">Share of tasks retaining a hardware winner</text>
+<text x="514" y="101" font-family="Arial, sans-serif" font-size="16" fill="#466163" font-weight="400" text-anchor="start">Share of traces close to the 24-hour reading</text>
+<text x="28" y="142" font-family="Arial, sans-serif" font-size="17" fill="#16383d" font-weight="400" text-anchor="start">SIMPLER</text>
+<rect x="160" y="129" width="225" height="13" rx="3" fill="#e3e9e4"/><rect x="160" y="129" width="200.00" height="13" rx="3" fill="#087766"/>
+<text x="452" y="142" font-family="Arial, sans-serif" font-size="17" fill="#123338" font-weight="600" text-anchor="end">8 / 9</text>
+<text x="28" y="178" font-family="Arial, sans-serif" font-size="17" fill="#16383d" font-weight="400" text-anchor="start">History</text>
+<rect x="160" y="165" width="225" height="13" rx="3" fill="#e3e9e4"/><rect x="160" y="165" width="175.00" height="13" rx="3" fill="#94622e"/>
+<text x="452" y="178" font-family="Arial, sans-serif" font-size="17" fill="#123338" font-weight="600" text-anchor="end">7 / 9</text>
+<text x="28" y="226" font-family="Arial, sans-serif" font-size="17" fill="#16383d" font-weight="400" text-anchor="start">SimFoundry</text>
+<rect x="160" y="213" width="225" height="13" rx="3" fill="#e3e9e4"/><rect x="160" y="213" width="225.00" height="13" rx="3" fill="#087766"/>
+<text x="452" y="226" font-family="Arial, sans-serif" font-size="17" fill="#123338" font-weight="600" text-anchor="end">7 / 7</text>
+<text x="28" y="262" font-family="Arial, sans-serif" font-size="17" fill="#16383d" font-weight="400" text-anchor="start">History</text>
+<rect x="160" y="249" width="225" height="13" rx="3" fill="#e3e9e4"/><rect x="160" y="249" width="225.00" height="13" rx="3" fill="#94622e"/>
+<text x="452" y="262" font-family="Arial, sans-serif" font-size="17" fill="#123338" font-weight="600" text-anchor="end">7 / 7</text>
+<text x="514" y="142" font-family="Arial, sans-serif" font-size="17" fill="#16383d" font-weight="400" text-anchor="start">Last reading</text>
+<rect x="667" y="129" width="194" height="13" rx="3" fill="#e3e9e4"/><rect x="667" y="129" width="103.47" height="13" rx="3" fill="#94622e"/>
+<text x="951" y="142" font-family="Arial, sans-serif" font-size="17" fill="#123338" font-weight="600" text-anchor="end">16 / 30</text>
+<text x="514" y="184" font-family="Arial, sans-serif" font-size="17" fill="#16383d" font-weight="400" text-anchor="start">Two exponentials</text>
+<rect x="667" y="171" width="194" height="13" rx="3" fill="#e3e9e4"/><rect x="667" y="171" width="58.20" height="13" rx="3" fill="#087766"/>
+<text x="951" y="184" font-family="Arial, sans-serif" font-size="17" fill="#123338" font-weight="600" text-anchor="end">9 / 30</text>
+<text x="514" y="226" font-family="Arial, sans-serif" font-size="17" fill="#16383d" font-weight="400" text-anchor="start">Log time</text>
+<rect x="667" y="213" width="194" height="13" rx="3" fill="#e3e9e4"/><rect x="667" y="213" width="45.27" height="13" rx="3" fill="#087766"/>
+<text x="951" y="226" font-family="Arial, sans-serif" font-size="17" fill="#123338" font-weight="600" text-anchor="end">7 / 30</text>
+<text x="28" y="307" font-family="Arial, sans-serif" font-size="17" fill="#466163" font-weight="400" text-anchor="start">On the second dataset, history alone kept</text>
+<text x="28" y="330" font-family="Arial, sans-serif" font-size="17" fill="#466163" font-weight="400" text-anchor="start">a hardware winner on every task.</text>
+<text x="514" y="307" font-family="Arial, sans-serif" font-size="17" fill="#466163" font-weight="400" text-anchor="start">The exponential fit lowered mean error but</text>
+<text x="514" y="330" font-family="Arial, sans-serif" font-size="17" fill="#466163" font-weight="400" text-anchor="start">missed the tolerance on seven more traces.</text>
+</svg>

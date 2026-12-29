@@ -1,81 +1,71 @@
 # Simulation infrastructure for physical AI
 
-**Mohammad Tanzil Idrisi** · Independent investment research · December 29, 2026
+**Which hardware tests can we skip, and who gets paid when we do?**
 
-[**Read the two-page investment memo (PDF)**](./Physical_AI_Simulation_Memo.pdf) · [Market map](#market-map) · [Economics model](#economics-model) · [Sources](#sources)
+Mohammad Tanzil Idrisi · Independent investment research · December 2026
 
-When a robot slows a joint, its motor can send energy back into the battery. Which cells will take that pulse without tripping a voltage limit? A robotics team needs an answer before it has a complete robot to test.
+[**Two-page investment memo**](Physical_AI_Simulation_Memo.pdf) · [Five company notes](companies/README.md) · [Market map](market/README.md) · [Download Duniya](https://github.com/tanzil7890/physical-ai-simulation/raw/refs/heads/main/duniya/Duniya.html) · [Original sources](ORIGINAL.md#sources)
 
-I’d start with **About:Energy**. Its customer PULSAR HRI used simulations to choose a cell and carried the model into the robot’s design. The next piece of evidence I want is the first measured pack trace, expected in the first half of 2027 according to the [customer story](https://www.aboutenergy.io/post/pulsar-hri-robotics-battery-the-voltt). I’d compare it with the prediction the team made before seeing hardware.
+I would start with **[About:Energy](companies/about-energy.md)**. A robotics team used the company’s battery models to choose a cell and took the winning model into detailed design. That second use is the interesting part. If the engineer comes back after the first physical test and pays again, a one-time cell search could become a recurring software purchase. I would ask for the original prediction, the measured result and the renewal decision for the same project.
 
-The commercial question is whether customers pay again after they choose a cell. A library can spread testing costs across many users. A custom project with exclusive data rights may start from scratch every time.
+I tested two assumptions behind the broader thesis. In one comparison a simulator chose better candidates than a simple rule. In the next, the simple rule matched it. In a separate battery experiment, improving average accuracy led to fewer forecasts that met a fixed tolerance. **Before paying for fidelity, find the expensive decision it changes.**
 
-## Market map
+![Hardware policy retention and 24-hour battery forecasts. Simulation led history 8 to 7 on SIMPLER and tied it 7 to 7 in the follow-up. The one-hour exponential model kept nine out of 30 traces within 10 mV versus 16 for a simple baseline.](figures/decisions.svg)
 
-These nine companies illustrate four ways to sell simulation infrastructure. They span different stages. The questions in the last column are my hypotheses to test.
+## What I would do with an hour
 
-| Market | Companies | Question for a buyer |
+| Time | Read or run | Question |
 | --- | --- | --- |
-| Batteries | [About:Energy](https://docs.aboutenergy.io/get-started/what-is-the-voltt/) · [Batemo](https://www.batemo.com/better-batteries/models/batemo-cell-model/) | After selecting a cell, do you renew to size the pack or model aging? |
-| Robotics | [Lightwheel](https://lightwheel.ai/media/simready) · [FieldAI](https://www.fieldai.com/news/fieldai-and-nvidia-omniverse-building-the-next-generation-of-industrial-ai) | After a gripper or site changes, how much of the prior simulation still works? |
-| Autonomy | [Applied Intuition](https://www.appliedintuition.com/case-studies/may-mobility) · [Foretellix](https://www.foretellix.com/foretify-generate/) | Which road incidents have become permanent tests in your release process? |
-| Engineering | [PhysicsX](https://www.physicsx.ai/resources/siemens-physicsx-collaborate-to-build-ai-based-deep-physics-simulation) · [Neural Concept](https://www.neuralconcept.com/) · [BeyondMath](https://beyondmath.com/) | Which designs can you reject before running a full solver or building a prototype? |
+| 5 min | [Memo](Physical_AI_Simulation_Memo.pdf) and [investment calls](companies/README.md) | Which company merits the first meeting? |
+| 10 min | [Duniya](duniya/README.md) with the two included CSV files | Which real candidate would your shortlist miss? |
+| 15 min | [Robot results](experiments/robots/README.md) and [battery study](experiments/battery/README.md) | Does the new method beat what the buyer already knows? |
+| 10 min | [Lab economics](experiments/finance/README.md) | Who funds the measurement required by the next customer? |
+| 20 min | [Market map](market/README.md) and [field study](diligence/FIELD_STUDY.md) | Which buyer could disprove the case? |
 
-## A test for the first meeting
+## Three findings
 
-Two public catalogs list the Molicel P45B. That overlap is enough to design a comparison. It says little about the relative accuracy of the two products. I have not run this test.
+### 1. A simulator can be accurate and still add little to the shortlist
 
-1. Obtain a customer-approved load profile that neither supplier has used for tuning. Lock the starting conditions and the acceptable voltage range.
-2. Ask each supplier to submit predictions before seeing matched bench measurements. Record peak errors, missed limit violations and false alarms. Compare with the team’s current method.
-3. Ask whether the result changed the shortlist, what the customer still had to test and how long the next deployment took. A smaller average error matters most when it changes a decision.
+In [SIMPLER](https://arxiv.org/abs/2405.05941), shortlisting two policies per task kept a best observed hardware result on eight of nine tasks. Ranking policies by their physical outcomes on other tasks kept seven. Combining both lists used 22 of 42 policy–task slots and kept all nine winners. That last rule is exploratory.
 
-## Economics model
+I then [recorded a two-pick comparison](https://github.com/tanzil7890/physical-ai-simulation/commit/159248b9b3698517050e9be471a7b46b6e43ce9e) before scoring another study. On [SimFoundry’s paired tables](https://arxiv.org/html/2606.28276v3), history and SimFoundry each kept a winner on all seven tasks. The paper’s PolaRiS setup kept four with the specified tie rule. Adding simulation to history used more slots without improving coverage. All three comparisons share the same seven hardware outcomes. [View every selection](experiments/robots/results/two_picks.csv).
 
-The [Python model](./economics.py) uses only the standard library. All amounts below are **illustrative USD assumptions** for a hypothetical supplier. They are not reported prices, costs, customer counts or forecasts for any named company.
+### 2. The threshold can reverse the model choice
 
-| Annual inputs | Base case | Higher lab workload |
-| --- | ---: | ---: |
-| Price per paying account | $20,000 | $20,000 |
-| Support and compute per account | $4,000 | $4,000 |
-| Cost to measure and validate a new model | $25,000 | $25,000 |
-| New models per year | 12 | 24 |
-| Annual catalog additions, cost | $300,000 | $600,000 |
-| Paying accounts to cover modeled costs | 19 | 38 |
-| Paying accounts for 60% contribution margin | 75 | 150 |
+Using [30 published resting-voltage traces](https://doi.org/10.21227/651q-8v82), I ran 270 forecasts covering three methods and three waiting periods. At one hour, two exponentials cut mean absolute error from 49.12 to 44.60 mV. Only 9 of 30 predictions landed within 10 mV of the 24-hour reading, versus 16 for simply keeping the last observation. At four hours the fitted curve cleared that band on 22 traces. A useful next result would identify the remaining eight misses **before** the lab stops measuring. [Inspect errors](experiments/battery/errors.csv).
 
-Annual contribution = accounts × (price − support and compute) − new models × lab cost.
+### 3. A good library can still be a difficult business
 
-Contribution margin divides that amount by annual license revenue. The model expenses new measurements in the year incurred and excludes prior research, sales, overhead, taxes and financing. It assumes a full year per account, no custom services and flat support costs per account. This is a sensitivity test, not an accounting gross margin or a company break-even forecast.
+Under [illustrative assumptions](experiments/finance/README.md), a $20,000 annual license and $300,000 planned lab budget need 75 paid accounts for a 60% contribution margin. If each hundred active customers require eight additional $25,000 models a year, funded by the supplier, the threshold doubles to 150. At sixteen extras it becomes unreachable. Ask how many customers used a second buyer’s measurements, who paid the first time and who retained reuse rights. [Explore 63 scenarios](experiments/finance/sensitivity.csv).
+
+## Companies to study
+
+| Company | Investment call | What would change it |
+| --- | --- | --- |
+| [About:Energy](companies/about-energy.md) | First diligence call | Paid reuse after the chosen cell reaches hardware |
+| [Batemo](companies/batemo.md) | Compare on the same cell | Free lookups converting into repeat licenses |
+| [Lightwheel](companies/lightwheel.md) | Seek a two-release trial | Lower recalibration effort with a different gripper |
+| [PhysicsX](companies/physicsx.md) | Study scaling costs | Fewer new solver runs to enter a second domain |
+| [Applied Intuition](companies/applied-intuition.md) | Benchmark repeat demand | Cost of carrying test cases to another vehicle class |
+
+[40 companies across eight markets](market/companies.csv) · [Tracked hypotheses](diligence/predictions.csv) · [Buyer interview queue](diligence/OUTREACH.md)
+
+## Run the research
+
+Download [Duniya.html](https://github.com/tanzil7890/physical-ai-simulation/raw/refs/heads/main/duniya/Duniya.html) and open it locally. You can import predictions, lock two picks, reveal outcomes from a separate file and export a decision record. The app includes market search, battery tolerances and a supplier cost calculator. All calculations and uploads stay inside the browser. External source links open only when selected.
+
+Use Python 3.10+ and Node.js 18+ to reproduce the repository offline. No package installation is required.
 
 ```sh
-python3 economics.py
-python3 economics.py --price 15000 --target 0.60 --accounts 50 100 150 200
+python3 -B verify.py
+python3 economics.py --price 15000 --target 0.60
 ```
 
-At a $15,000 annual price, the base case needs **150** accounts to reach the same 60% margin. A 25% price cut doubles the required account count because the $4,000 delivery cost stays fixed.
+The verification script builds a temporary copy, reruns the experiments, compares generated artifacts byte for byte and checks internal file links. With Chrome installed, run `python3 duniya/browser_check.py` to exercise the app at two viewport sizes. [Methods and rules](experiments/PROTOCOL.md) · [Original memo companion](ORIGINAL.md)
 
-**Buyer check.** Elfa’s reported 16 days of released capacity on one project would be worth $12,000 at an assumed $750 per day. Two comparable projects would clear a hypothetical $20,000 license only if the buyer could put more than five-sixths of that capacity to productive use. Idle lab time does not generate cash savings by itself.
+## Evidence and limits
 
-**Scale check.** Reaching $100 million in annual recurring revenue takes 5,000 accounts at $20,000 or 1,000 at $100,000. These are arithmetic hurdles. I would need data on paid renewals, enterprise expansion and the number of qualified buyers before treating either as a plausible outcome.
-
-## Sources
-
-The numbers in the PDF correspond to the links below. Product details and customer results come from company publications. The comparisons, proposed tests and investment judgments are my own. The analysis uses public information as of December 29, 2026 and includes no private customer data.
-
-1. [About:Energy · PULSAR HRI and the regenerative load test, December 8, 2026](https://www.aboutenergy.io/post/pulsar-hri-robotics-battery-the-voltt)
-2. [About:Energy · Elfa’s cell selection process, November 24, 2026](https://www.aboutenergy.io/post/elfa-battery-cell-selection-one-week-the-voltt)
-3. [About:Energy · The Voltt, validation methods and survey of 56 teams](https://docs.aboutenergy.io/get-started/what-is-the-voltt/)
-4. [About:Energy · Simulation allowances and subscription terms](https://voltt.aboutenergy.io/subscription)
-5. [Batemo · Molicel INR21700-P45B measurements and model errors](https://www.batemo.com/products/batemo-cell-explorer/molicel-inr21700-p45b/)
-6. [About:Energy · Molicel P45B catalog entry](https://voltt.aboutenergy.io/cell-library/Molicel_INR-21700-P45B)
-7. [Batemo · Library subscriptions, custom models and integrations](https://www.batemo.com/better-batteries/models/batemo-cell-model/)
-8. [Batemo · AI-assisted simulation in MATLAB](https://www.batemo.com/ai-ready/)
-9. [Lightwheel · SimReady measurement and validation process](https://lightwheel.ai/media/simready)
-10. [FieldAI · Digital twins for industrial robotics](https://www.fieldai.com/news/fieldai-and-nvidia-omniverse-building-the-next-generation-of-industrial-ai)
-11. [Applied Intuition · May Mobility’s regression tests](https://www.appliedintuition.com/case-studies/may-mobility)
-12. [Foretellix · Foretify Generate and real-world log variants](https://www.foretellix.com/foretify-generate/)
-13. [PhysicsX · Using Siemens simulation data to model aircraft performance](https://www.physicsx.ai/resources/siemens-physicsx-collaborate-to-build-ai-based-deep-physics-simulation)
-14. [Neural Concept · AI-assisted engineering applications](https://www.neuralconcept.com/)
-15. [BeyondMath · Physics models for engineering design](https://beyondmath.com/)
-16. [Batemo · Free connector to measured cell data](https://www.batemo.com/ai-connector/)
-17. [PyBaMM · Open-source battery simulation library](https://pybamm.org/)
+- **Measured by others.** Robotics results come from published aggregate success rates. Battery readings come from a public university dataset. The project adds new selection comparisons, model fitting, sensitivity tests and a local decision tool. We have no new robot trials, bench measurements or verified cost savings.
+- **Company evidence.** Named case studies are supplier or partner accounts. The market map labels buyer and revenue assumptions. No private financial data or customer interviews are included.
+- **Open questions.** The [P45B vendor comparison](diligence/FIELD_STUDY.md) requires comparable, authorized predictions and held-out measurements. The open battery test concerns resting voltage on other cells. It cannot assess pack safety or rank those vendors.
+- **Attribution.** [SIMPLER license](experiments/robots/SIMPLER-LICENSE.txt) · [Robot table provenance](experiments/robots/README.md#data-and-audit) · [Battery attribution and CC BY 4.0 terms](experiments/battery/README.md#data-rights-and-reproduction).
